@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name | Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name, an aspiring web developer. Projects, skills, education and contact details.">
+  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:title" content="Your Name | Portfolio">
+  <meta property="og:description" content="Projects, skills and education of Your Name.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EY%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts: Poppins (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Loaded without blocking the first paint; falls back to normal loading if JS is off -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap"></noscript>
+
+  <!-- Icons: Font Awesome -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+/* ============ Design tokens ============ */
+:root {
+  --primary: #4f46e5;      /* indigo */
+  --primary-dark: #4338ca;
+  --accent: #f59e0b;       /* amber */
+  --dark: #111827;
+  --text: #374151;
+  --muted: #6b7280;
+  --light: #f5f7ff;
+  --white: #ffffff;
+  --radius: 12px;
+  --shadow: 0 4px 16px rgba(17, 24, 39, 0.08);
+  --font-head: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --bg: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --border: #e5e7eb;
+  --footer-bg: #111827;
+  --accent-text: #b45309;  /* darker amber: readable on white */
+  --error: #dc2626;
+  --success: #15803d;
+}
+
+/* ============ Dark theme: same variables, new values ============ */
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --nav-bg: rgba(15, 23, 42, 0.95);
+  --white: #1e293b;   /* card surfaces */
+  --light: #162033;   /* alternate sections */
+  --dark: #f1f5f9;    /* headings */
+  --text: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #334155;
+  --footer-bg: #0b1220;
+  --accent-text: #fbbf24;
+  --error: #f87171;
+  --success: #4ade80;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --primary: #818cf8;
+  --primary-dark: #6366f1;
+}
+[data-theme="dark"] .btn-primary { color: #0f172a; }
+
+/* ============ Base ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;   /* smooth scrolling between sections */
+  scroll-padding-top: 72px;  /* keeps headings clear of the sticky navbar */
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.7;
+  background: var(--bg);
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3 { font-family: var(--font-head); color: var(--dark); line-height: 1.25; }
+a { color: var(--primary); text-decoration: none; }
+ul { list-style: none; }
+
+/* ============ Navbar (Flexbox) ============ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 6%;
+  background: var(--nav-bg);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+.logo { font-family: var(--font-head); font-weight: 700; font-size: 1.4rem; color: var(--dark); }
+.logo span { color: var(--primary); }
+
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  color: var(--text);
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--primary); border-color: var(--primary); }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35); }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { border-color: var(--primary); color: var(--primary); background: transparent; }
+.btn-outline:hover { background: var(--primary); color: var(--white); }
+
+/* ============ Hero (Flexbox) ============ */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 48px 6%;
+  background: linear-gradient(135deg, var(--light), var(--bg));
+}
+.hero-text { flex: 1; }
+.eyebrow { color: var(--accent-text); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.85rem; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.hero h2 { font-size: clamp(1.1rem, 3vw, 1.6rem); color: var(--primary); margin: 6px 0 14px; min-height: 1.5em; }
+.lead { max-width: 480px; color: var(--muted); }
+.btn-group { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+
+.socials { display: flex; gap: 14px; margin-top: 28px; }
+.socials a {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--dark);
+  box-shadow: var(--shadow);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.socials a:hover { background: var(--primary); color: var(--white); transform: translateY(-3px); }
+
+.profile-img {
+  width: clamp(200px, 30vw, 340px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 8px solid var(--white);
+  box-shadow: 0 12px 32px rgba(79, 70, 229, 0.25);
+}
+
+/* ============ Sections ============ */
+.section { padding: 88px 6%; text-align: center; }
+.section.alt { background: var(--light); }
+.section-title { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 18px; }
+.section-title::after {
+  content: "";
+  display: block;
+  width: 56px; height: 4px;
+  margin: 10px auto 0;
+  background: var(--accent);
+  border-radius: 4px;
+}
+.about-text { max-width: 700px; margin: 0 auto 36px; color: var(--muted); }
+
+/* ============ About cards (CSS Grid) ============ */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.info-card {
+  background: var(--white);
+  padding: 28px 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+.info-card:hover { transform: translateY(-4px); }
+.info-card i { font-size: 1.8rem; color: var(--primary); margin-bottom: 10px; }
+.info-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.info-card p { color: var(--muted); font-size: 0.95rem; }
+
+/* ============ Skills (CSS Grid) ============ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 32px auto 0;
+}
+.skills-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 16px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-family: var(--font-head);
+  font-weight: 500;
+  color: var(--dark);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.skills-grid li:hover { transform: translateY(-5px); box-shadow: 0 10px 24px rgba(79, 70, 229, 0.18); }
+.skills-grid i { font-size: 2rem; color: var(--primary); }
+
+/* ============ Contact ============ */
+.contact-list { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 28px; }
+.contact-list li { display: flex; align-items: center; gap: 12px; }
+.contact-list i { color: var(--primary); font-size: 1.2rem; width: 24px; }
+.contact-list a { color: var(--dark); font-weight: 500; word-break: break-all; }
+.contact-list a:hover { color: var(--primary); text-decoration: underline; }
+
+/* ============ Footer ============ */
+footer { text-align: center; padding: 22px; background: var(--footer-bg); color: #d1d5db; font-size: 0.9rem; }
+
+/* ============ Nav actions & theme toggle ============ */
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.theme-toggle {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--dark);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+.theme-toggle:hover { transform: rotate(18deg) scale(1.05); }
+
+/* ============ Scroll reveal animation ============ */
+/* JS adds .reveal to elements, then .visible when they scroll into view */
+.reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 0.7s ease var(--delay, 0s),
+              translate 0.7s ease var(--delay, 0s),
+              transform 0.2s, box-shadow 0.2s, background 0.3s, color 0.2s;
+}
+.reveal.visible { opacity: 1; translate: 0 0; }
+
+/* ============ Contact form ============ */
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+  align-items: start;
+}
+.contact-wrap .contact-list { align-items: flex-start; margin-bottom: 0; }
+
+.contact-form {
+  background: var(--white);
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--dark);
+  font-size: 0.95rem;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+.form-group.invalid input,
+.form-group.invalid textarea { border-color: var(--error); }
+.form-group.valid input,
+.form-group.valid textarea { border-color: var(--success); }
+.error-msg { display: block; min-height: 1.2em; margin-top: 4px; color: var(--error); font-size: 0.85rem; }
+.form-success { margin-top: 14px; color: var(--success); font-weight: 500; }
+
+/* ============ Back to top ============ */
+.back-to-top {
+  position: fixed;
+  right: 20px; bottom: 20px;
+  width: 46px; height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 90;
+}
+.back-to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; translate: none; transition: none; }
+}
+
+/* ============ UX polish ============ */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  z-index: 200;
+}
+.cursor { color: var(--accent); margin-left: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Visible keyboard focus for accessibility */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+::selection { background: var(--primary); color: #fff; }
+
+/* Skip link: appears only when focused with the keyboard */
+.skip-link {
+  position: absolute;
+  top: -60px; left: 12px;
+  padding: 10px 18px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  z-index: 300;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 12px; }
+
+.btn-sm { padding: 8px 18px; font-size: 0.85rem; }
+
+/* ============ Projects (CSS Grid) ============ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: 32px auto 0;
+  text-align: left;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.project-card:hover { transform: translateY(-6px); box-shadow: 0 14px 32px rgba(79, 70, 229, 0.22); }
+
+.project-thumb {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  color: rgba(255, 255, 255, 0.95);
+}
+.project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb-1 { background: linear-gradient(135deg, #4f46e5, #8b5cf6); }
+.thumb-2 { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+.thumb-3 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+
+.project-body { display: flex; flex-direction: column; flex: 1; padding: 22px; }
+.project-body h3 { font-size: 1.2rem; }
+.project-body p { margin: 8px 0 18px; color: var(--muted); font-size: 0.95rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.tags span {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ============ Education timeline ============ */
+.timeline {
+  position: relative;
+  max-width: 700px;
+  margin: 32px auto 0;
+  padding-left: 32px;
+  text-align: left;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: var(--border);
+}
+.timeline li { position: relative; margin-bottom: 30px; }
+.timeline li:last-child { margin-bottom: 0; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -32px; top: 6px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid var(--light);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.timeline-year { color: var(--accent-text); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.5px; }
+.timeline h3 { font-size: 1.15rem; margin: 2px 0; }
+.institution { color: var(--primary); font-weight: 500; }
+.timeline li p:last-child { color: var(--muted); font-size: 0.95rem; }
+.education-cta { margin-top: 40px; }
+
+/* ============ Responsive breakpoints ============ */
+
+/* Tablet: up to 900px */
+@media (max-width: 900px) {
+  .hero { gap: 32px; }
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-wrap { grid-template-columns: 1fr; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.92rem; }
+  .section { padding: 72px 6%; }
+}
+
+/* Hamburger menu: up to 860px (six nav links no longer fit beside the logo) */
+@media (max-width: 860px) {
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;   /* closed links can't be tabbed to */
+    transition: max-height 0.3s ease, visibility 0.3s;
+  }
+  .nav-links.open { max-height: 420px; visibility: visible; }
+  .nav-links a { padding: 14px 6%; font-size: 1rem; border-bottom: 1px solid var(--border); }
+}
+
+/* Mobile: up to 700px */
+@media (max-width: 700px) {
+  .hero { flex-direction: column-reverse; text-align: center; min-height: auto; padding-top: 56px; }
+  .lead { margin: 0 auto; }
+  .btn-group, .socials { justify-content: center; }
+  .info-grid { grid-template-columns: 1fr; }
+}
+
+/* Large desktop: 1200px and up */
+@media (min-width: 1200px) {
+  .navbar, .hero, .section { padding-left: 10%; padding-right: 10%; }
+}
+
+</style>
+
+  <!-- Apply saved theme immediately to avoid a white flash on load -->
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <a href="#home" class="logo">Your<span>Name</span></a>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- HERO / HOME -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>Your Name</h1>
+      <h2><span id="typed-role">Aspiring Web Developer</span><span class="cursor" aria-hidden="true">|</span></h2>
+      <p class="lead">I build clean, simple and useful websites.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Get in touch</a>
+        <a href="resume.pdf" class="btn btn-outline" download="Your-Name-Resume.pdf"><i class="fa-solid fa-download"></i> Resume</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/yourname" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="mailto:you@example.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+    <!-- Replace profile.svg with your own photo, e.g. profile.jpg -->
+    <img src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20280%20280%22%3E%0A%20%20%3Crect%20width=%22280%22%20height=%22280%22%20fill=%22%23c7d2fe%22/%3E%0A%20%20%3Ccircle%20cx=%22140%22%20cy=%22108%22%20r=%2252%22%20fill=%22%23818cf8%22/%3E%0A%20%20%3Cpath%20d=%22M40%20280c0-62%2045-100%20100-100s100%2038%20100%20100z%22%20fill=%22%23818cf8%22/%3E%0A%3C/svg%3E" alt="Portrait of Your Name" class="profile-img" width="340" height="340" fetchpriority="high" decoding="async">
+  </section>
+
+  <!-- ABOUT ME -->
+  <section id="about" class="section">
+    <h2 class="section-title">About Me</h2>
+    <p class="about-text">
+      Write 3–4 sentences about yourself here: who you are, what you study or
+      work on, what you enjoy building, and what you want to learn next.
+    </p>
+    <div class="info-grid">
+      <div class="info-card"><i class="fa-solid fa-graduation-cap"></i><h3>Education</h3><p>Your course / college</p></div>
+      <div class="info-card"><i class="fa-solid fa-location-dot"></i><h3>Location</h3><p>Your city, India</p></div>
+      <div class="info-card"><i class="fa-solid fa-lightbulb"></i><h3>Interests</h3><p>Web design, coding</p></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section alt">
+    <h2 class="section-title">Skills</h2>
+    <ul class="skills-grid">
+      <li><i class="fa-brands fa-html5"></i>HTML</li>
+      <li><i class="fa-brands fa-css3-alt"></i>CSS</li>
+      <li><i class="fa-brands fa-js"></i>JavaScript</li>
+      <li><i class="fa-brands fa-git-alt"></i>Git &amp; GitHub</li>
+      <li><i class="fa-solid fa-puzzle-piece"></i>Problem Solving</li>
+      <li><i class="fa-solid fa-comments"></i>Communication</li>
+    </ul>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <h2 class="section-title">Projects</h2>
+    <p class="about-text">A few things I've built. Replace these with your own work.</p>
+
+    <div class="projects-grid">
+
+      <!-- Project 1: copy this whole <article> block to add more projects -->
+      <article class="project-card">
+        <!-- To use a screenshot instead of an icon: <div class="project-thumb"><img src="project1.jpg" alt="..."></div> -->
+        <div class="project-thumb thumb-1"><i class="fa-solid fa-laptop-code"></i></div>
+        <div class="project-body">
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <h3>Personal Portfolio</h3>
+          <p>A responsive portfolio website with dark mode, scroll animations and a validated contact form.</p>
+          <div class="project-links">
+            <a href="https://github.com/yourname/portfolio" target="_blank" rel="noopener" class="btn btn-sm btn-primary"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="https://yourname.github.io/portfolio" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card">
+        <div class="project-thumb thumb-2"><i class="fa-solid fa-cloud-sun"></i></div>
+        <div class="project-body">
+          <div class="tags"><span>JavaScript</span><span>API</span></div>
+          <h3>Weather App</h3>
+          <p>Search any city and see live weather, using a public weather API and clean card-based UI.</p>
+          <div class="project-links">
+            <a href="https://github.com/yourname/weather-app" target="_blank" rel="noopener" class="btn btn-sm btn-primary"><i class="fa-brands fa-github"></i> GitHub</a>
+            <!-- Live Demo is optional. To add one, paste:
+            <a href="YOUR-LIVE-URL" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a> -->
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3: Live Demo is optional, so this card only has GitHub -->
+      <article class="project-card">
+        <div class="project-thumb thumb-3"><i class="fa-solid fa-list-check"></i></div>
+        <div class="project-body">
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <h3>To-Do List</h3>
+          <p>Add, complete and delete tasks, with items saved in the browser using localStorage.</p>
+          <div class="project-links">
+            <a href="https://github.com/yourname/todo-app" target="_blank" rel="noopener" class="btn btn-sm btn-primary"><i class="fa-brands fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section alt">
+    <h2 class="section-title">Education</h2>
+
+    <ul class="timeline">
+      <li>
+        <span class="timeline-year">2024 – Present</span>
+        <h3>Your Degree / Course</h3>
+        <p class="institution">Your College or University</p>
+        <p>Short note: key subjects, achievements or your current grade.</p>
+      </li>
+      <li>
+        <span class="timeline-year">2022 – 2024</span>
+        <h3>Higher Secondary (Class XII)</h3>
+        <p class="institution">Your School Name</p>
+        <p>Stream, board and percentage or grade.</p>
+      </li>
+      <li>
+        <span class="timeline-year">2022</span>
+        <h3>Certification</h3>
+        <p class="institution">Course Provider</p>
+        <p>Add any online courses or certificates you have completed.</p>
+      </li>
+    </ul>
+
+    <div class="education-cta">
+      <!-- Put your resume.pdf in the same folder as index.html -->
+      <a href="resume.pdf" class="btn btn-primary" download="Your-Name-Resume.pdf"><i class="fa-solid fa-download"></i> Download Resume</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2 class="section-title">Contact</h2>
+    <p class="about-text">Want to work together or just say hi?</p>
+    <div class="contact-wrap">
+      <ul class="contact-list">
+        <!-- EDIT: replace "yourname" and the email with your real details -->
+        <li><i class="fa-solid fa-envelope"></i><a href="mailto:you@example.com">you@example.com</a></li>
+        <li><i class="fa-brands fa-linkedin"></i><a href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener">linkedin.com/in/yourname</a></li>
+        <li><i class="fa-brands fa-github"></i><a href="https://github.com/yourname" target="_blank" rel="noopener">github.com/yourname</a></li>
+      </ul>
+
+      <!-- novalidate: we validate with our own JavaScript for friendlier messages -->
+      <form id="contact-form" class="contact-form" data-recipient="you@example.com" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message..."></textarea>
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+        <p class="form-success" id="form-success" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Your Name. All rights reserved.</p>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script>
+/* =========================================================
+   JavaScript basics used in this file:
+   - const / let      : variables
+   - document.querySelector(...) : find an element in the page
+   - addEventListener : run a function when something happens
+   - classList        : add / remove / toggle CSS classes
+   - functions        : reusable blocks of code
+   ========================================================= */
+
+// ---------- 1. Mobile navigation menu ----------
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", open);
+  menuToggle.innerHTML = open
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+}
+
+menuToggle.addEventListener("click", () => {
+  setMenu(!navLinks.classList.contains("open"));
+});
+
+// Close the menu after tapping a link
+navLinks.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMenu(false));
+});
+
+// Close the menu with the Escape key or by tapping outside it
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && navLinks.classList.contains("open")) {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+document.addEventListener("click", (e) => {
+  if (
+    navLinks.classList.contains("open") &&
+    !navLinks.contains(e.target) &&
+    !menuToggle.contains(e.target)
+  ) {
+    setMenu(false);
+  }
+});
+
+// ---------- 2. Dark / Light mode toggle ----------
+const themeToggle = document.getElementById("theme-toggle");
+const root = document.documentElement; // the <html> element
+
+function applyTheme(theme) {
+  if (theme === "dark") {
+    root.setAttribute("data-theme", "dark");
+    themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    themeToggle.setAttribute("aria-label", "Switch to light mode");
+  } else {
+    root.removeAttribute("data-theme");
+    themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    themeToggle.setAttribute("aria-label", "Switch to dark mode");
+  }
+}
+
+// Set the right icon on page load (the <head> script already set the theme)
+applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+themeToggle.addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("theme", next); } catch (e) {} // remember the choice
+});
+
+// ---------- 3. Smooth scrolling ----------
+// CSS (scroll-behavior: smooth) already handles anchor links.
+// This adds a smooth "back to top" button.
+const backToTop = document.getElementById("back-to-top");
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// ---------- 4. Scroll events: back-to-top visibility ----------
+const progressBar = document.getElementById("scroll-progress");
+
+function updateOnScroll() {
+  backToTop.classList.toggle("show", window.scrollY > 400);
+
+  // Reading progress bar: how far down the page we are, as a percentage
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  progressBar.style.width = percent + "%";
+}
+
+// Performance: run at most once per animation frame, and mark the listener passive
+let scrollTicking = false;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!scrollTicking) {
+      requestAnimationFrame(() => {
+        updateOnScroll();
+        scrollTicking = false;
+      });
+      scrollTicking = true;
+    }
+  },
+  { passive: true }
+);
+updateOnScroll();
+
+// ---------- 5. Active nav link while scrolling ----------
+const sections = document.querySelectorAll("section[id]");
+const links = navLinks.querySelectorAll("a");
+
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        links.forEach((l) =>
+          l.classList.toggle("active", l.getAttribute("href") === "#" + entry.target.id)
+        );
+      }
+    });
+  },
+  { rootMargin: "-40% 0px -55% 0px" }
+);
+sections.forEach((s) => sectionObserver.observe(s));
+
+// ---------- 6. Scroll animations (reveal on scroll) ----------
+const revealTargets = document.querySelectorAll(
+  ".section-title, .about-text, .info-card, .skills-grid li, .project-card, .timeline li, .education-cta, .contact-list li, .contact-form"
+);
+
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target); // animate only once
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+
+revealTargets.forEach((el, i) => {
+  el.classList.add("reveal");
+  el.style.setProperty("--delay", (i % 6) * 0.08 + "s"); // small stagger
+  revealObserver.observe(el);
+});
+
+// ---------- 6b. Typing effect for the hero role ----------
+const typedRole = document.getElementById("typed-role");
+const roles = ["Aspiring Web Developer", "Front-End Enthusiast", "Problem Solver", "Lifelong Learner"];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let roleIndex = 0;
+let charIndex = roles[0].length; // start fully typed (matches the HTML)
+let deleting = true;
+
+function typeLoop() {
+  const current = roles[roleIndex];
+
+  if (deleting) {
+    charIndex--;
+  } else {
+    charIndex++;
+  }
+  typedRole.textContent = current.slice(0, charIndex);
+
+  let delay = deleting ? 45 : 90;
+
+  if (!deleting && charIndex === current.length) {
+    delay = 1800;       // pause when a word is complete
+    deleting = true;
+  } else if (deleting && charIndex === 0) {
+    deleting = false;
+    roleIndex = (roleIndex + 1) % roles.length;
+    delay = 300;
+  }
+  setTimeout(typeLoop, delay);
+}
+
+if (!reduceMotion) setTimeout(typeLoop, 2200);
+
+// ---------- 7. Contact form validation ----------
+const form = document.getElementById("contact-form");
+const successMsg = document.getElementById("form-success");
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Returns an error message, or "" if the field is fine
+function validateField(input) {
+  const value = input.value.trim();
+
+  if (input.name === "name") {
+    if (value === "") return "Please enter your name.";
+    if (value.length < 2) return "Name must be at least 2 characters.";
+  }
+  if (input.name === "email") {
+    if (value === "") return "Please enter your email.";
+    if (!emailPattern.test(value)) return "Please enter a valid email address.";
+  }
+  if (input.name === "message") {
+    if (value === "") return "Please write a message.";
+    if (value.length < 10) return "Message must be at least 10 characters.";
+  }
+  return "";
+}
+
+function showFieldState(input) {
+  const group = input.closest(".form-group");
+  const errorEl = group.querySelector(".error-msg");
+  const error = validateField(input);
+
+  errorEl.textContent = error;
+  input.setAttribute("aria-invalid", error !== "");
+  group.classList.toggle("invalid", error !== "");
+  group.classList.toggle("valid", error === "");
+  return error === "";
+}
+
+const fields = form.querySelectorAll("input, textarea");
+
+// Validate as the user leaves each field, and re-check while fixing mistakes
+fields.forEach((field) => {
+  field.addEventListener("blur", () => showFieldState(field));
+  field.addEventListener("input", () => {
+    if (field.closest(".form-group").classList.contains("invalid")) showFieldState(field);
+    successMsg.textContent = "";
+  });
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault(); // stop the page from reloading
+
+  let allValid = true;
+  fields.forEach((field) => {
+    if (!showFieldState(field)) allValid = false;
+  });
+
+  if (!allValid) {
+    form.querySelector(".invalid input, .invalid textarea").focus();
+    return;
+  }
+
+  // No backend needed: open the visitor's email app with the message filled in.
+  // (For server-side sending later, swap this for Formspree or EmailJS.)
+  const recipient = form.dataset.recipient;
+  const subject = encodeURIComponent("Portfolio message from " + form.elements.name.value.trim());
+  const body = encodeURIComponent(
+    form.elements.message.value.trim() + "\n\nFrom: " + form.elements.email.value.trim()
+  );
+  window.location.href = "mailto:" + recipient + "?subject=" + subject + "&body=" + body;
+
+  successMsg.textContent = "Thanks! Your email app should open with your message ready to send.";
+  form.reset();
+  form.querySelectorAll(".form-group").forEach((g) => g.classList.remove("valid", "invalid"));
+});
+
+</script>
+</body>
+</html>
